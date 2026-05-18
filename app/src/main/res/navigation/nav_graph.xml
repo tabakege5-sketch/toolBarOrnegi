@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/anaSayfaFragment">
+
+    <fragment
+        android:id="@+id/anaSayfaFragment"
+        android:name="com.example.toolbarornegi.anaSayfaFragment"
+        android:label="Anasayfa"
+        tools:layout="@layout/fragment_ana_sayfa">
+
+        <action
+            android:id="@+id/action_anaSayfaFragment_to_profilFragment"
+            app:destination="@id/profilFragment" />
+
+        <action
+            android:id="@+id/action_anaSayfaFragment_to_detayFragment"
+            app:destination="@id/detayFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profilFragment"
+        android:name="com.example.toolbarornegi.profilFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_profil">
+        <action
+            android:id="@+id/action_profilFragment_to_detayFragment"
+            app:destination="@id/detayFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detayFragment"
+        android:name="com.example.toolbarornegi.detayFragment"
+        android:label="Detay Sayfası"
+        tools:layout="@layout/fragment_detay">
+
+        <action
+            android:id="@+id/action_detayFragment_to_anaSayfaFragment"
+            app:destination="@id/anaSayfaFragment"
+            app:popUpTo="@id/anaSayfaFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+</navigation>
